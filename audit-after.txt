@@ -1,0 +1,62 @@
+﻿BR-EDGE (BR-EDGE.txt)
+=====================
+2 problems: 2 high
+
+[HIGH] Weak password storage
+  Where Line 11
+        > enable secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   enable algorithm-type sha256 secret <new-password>
+
+[HIGH] Weak password storage
+  Where Line 32
+        > username bradadmin privilege 15 secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   username bradadmin privilege 15 algorithm-type sha256 secret <new-password>
+
+
+HQ-CORE (HQ-CORE.txt)
+=====================
+2 problems: 2 high
+
+[HIGH] Weak password storage
+  Where Line 11
+        > enable secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   enable algorithm-type sha256 secret <new-password>
+
+[HIGH] Weak password storage
+  Where Line 32
+        > username netadmin privilege 15 secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   username netadmin privilege 15 algorithm-type sha256 secret <new-password>
+
+
+HQ-EDGE (HQ-EDGE.txt)
+=====================
+2 problems: 2 high
+
+[HIGH] Weak password storage
+  Where Line 11
+        > enable secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   enable algorithm-type sha256 secret <new-password>
+
+[HIGH] Weak password storage
+  Where Line 32
+        > username netadmin privilege 15 secret 5 ****
+  Why   Plain-text passwords can be read directly, type 7 can be reversed in seconds,
+        and types 4 and 5 are weak hashes that are fast to guess. Anyone who gets a copy
+        of the config can recover them. Type 8 is a slow, salted hash.
+  Fix   username netadmin privilege 15 algorithm-type sha256 secret <new-password>
+

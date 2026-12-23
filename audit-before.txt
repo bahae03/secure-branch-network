@@ -1,0 +1,200 @@
+﻿BR-EDGE (BR-EDGE.txt)
+=====================
+8 problems: 2 high, 3 medium, 3 low
+
+[HIGH] Telnet is not blocked on VTY lines
+  Where Line 145
+        > line vty 0 4
+  Why   Telnet sends everything in clear text, including the password. Anyone who can
+        capture the traffic can read it. If no protocol is set, the default depends on
+        the IOS version, so set it explicitly.
+  Fix   line vty 0 4
+         transport input ssh
+
+[HIGH] VTY lines have no access list
+  Where Line 145
+        > line vty 0 4
+  Why   Any address that can reach the device can try to log in. An access list limits
+        remote access to the management network.
+  Fix   ip access-list standard MGMT-ACCESS
+         permit <management-network> <wildcard-mask>
+        line vty 0 4
+         access-class MGMT-ACCESS in
+
+[MEDIUM] SSH version 2 is not enforced
+  Where Not found in the file
+  Why   Without this command, many IOS versions also accept SSH version 1, which has
+        known design flaws.
+  Fix   ip ssh version 2
+
+[MEDIUM] No remote log server
+  Where Not found in the file
+  Why   Logs kept only on the device are lost after a reboot, and an attacker can clear
+        them. A remote copy is needed to investigate an incident.
+  Fix   logging host <syslog-server-ip>
+        logging trap informational
+
+[MEDIUM] AAA is not enabled
+  Where Not found in the file
+  Why   AAA controls who can log in, what they can do and what is recorded. Without it,
+        logins cannot be managed centrally or traced to a person as easily.
+  Fix   ! Create a local user first, or you can lock yourself out.
+        username <name> privilege 15 algorithm-type sha256 secret <password>
+        aaa new-model
+        aaa authentication login default local
+
+[LOW] No time synchronisation (NTP)
+  Where Not found in the file
+  Why   If the clock is wrong, log times cannot be matched with other devices during an
+        investigation.
+  Fix   ntp server <ntp-server-ip>
+
+[LOW] No login banner
+  Where Not found in the file
+  Why   A banner tells people that access is restricted and monitored. This can help in
+        a legal case.
+  Fix   banner login #
+        Authorised access only. Activity on this device is logged.
+        #
+
+[LOW] Password encryption service is off
+  Where Line 5
+        > no service password-encryption
+  Why   Some passwords are then stored as plain text. This service only applies the weak
+        type 7, so it stops someone reading over your shoulder, not a real attacker.
+  Fix   service password-encryption
+
+
+HQ-CORE (HQ-CORE.txt)
+=====================
+8 problems: 2 high, 3 medium, 3 low
+
+[HIGH] Telnet is not blocked on VTY lines
+  Where Line 119
+        > line vty 0 4
+  Why   Telnet sends everything in clear text, including the password. Anyone who can
+        capture the traffic can read it. If no protocol is set, the default depends on
+        the IOS version, so set it explicitly.
+  Fix   line vty 0 4
+         transport input ssh
+
+[HIGH] VTY lines have no access list
+  Where Line 119
+        > line vty 0 4
+  Why   Any address that can reach the device can try to log in. An access list limits
+        remote access to the management network.
+  Fix   ip access-list standard MGMT-ACCESS
+         permit <management-network> <wildcard-mask>
+        line vty 0 4
+         access-class MGMT-ACCESS in
+
+[MEDIUM] SSH version 2 is not enforced
+  Where Not found in the file
+  Why   Without this command, many IOS versions also accept SSH version 1, which has
+        known design flaws.
+  Fix   ip ssh version 2
+
+[MEDIUM] No remote log server
+  Where Not found in the file
+  Why   Logs kept only on the device are lost after a reboot, and an attacker can clear
+        them. A remote copy is needed to investigate an incident.
+  Fix   logging host <syslog-server-ip>
+        logging trap informational
+
+[MEDIUM] AAA is not enabled
+  Where Not found in the file
+  Why   AAA controls who can log in, what they can do and what is recorded. Without it,
+        logins cannot be managed centrally or traced to a person as easily.
+  Fix   ! Create a local user first, or you can lock yourself out.
+        username <name> privilege 15 algorithm-type sha256 secret <password>
+        aaa new-model
+        aaa authentication login default local
+
+[LOW] No time synchronisation (NTP)
+  Where Not found in the file
+  Why   If the clock is wrong, log times cannot be matched with other devices during an
+        investigation.
+  Fix   ntp server <ntp-server-ip>
+
+[LOW] No login banner
+  Where Not found in the file
+  Why   A banner tells people that access is restricted and monitored. This can help in
+        a legal case.
+  Fix   banner login #
+        Authorised access only. Activity on this device is logged.
+        #
+
+[LOW] Password encryption service is off
+  Where Line 5
+        > no service password-encryption
+  Why   Some passwords are then stored as plain text. This service only applies the weak
+        type 7, so it stops someone reading over your shoulder, not a real attacker.
+  Fix   service password-encryption
+
+
+HQ-EDGE (HQ-EDGE.txt)
+=====================
+8 problems: 2 high, 3 medium, 3 low
+
+[HIGH] Telnet is not blocked on VTY lines
+  Where Line 114
+        > line vty 0 4
+  Why   Telnet sends everything in clear text, including the password. Anyone who can
+        capture the traffic can read it. If no protocol is set, the default depends on
+        the IOS version, so set it explicitly.
+  Fix   line vty 0 4
+         transport input ssh
+
+[HIGH] VTY lines have no access list
+  Where Line 114
+        > line vty 0 4
+  Why   Any address that can reach the device can try to log in. An access list limits
+        remote access to the management network.
+  Fix   ip access-list standard MGMT-ACCESS
+         permit <management-network> <wildcard-mask>
+        line vty 0 4
+         access-class MGMT-ACCESS in
+
+[MEDIUM] SSH version 2 is not enforced
+  Where Not found in the file
+  Why   Without this command, many IOS versions also accept SSH version 1, which has
+        known design flaws.
+  Fix   ip ssh version 2
+
+[MEDIUM] No remote log server
+  Where Not found in the file
+  Why   Logs kept only on the device are lost after a reboot, and an attacker can clear
+        them. A remote copy is needed to investigate an incident.
+  Fix   logging host <syslog-server-ip>
+        logging trap informational
+
+[MEDIUM] AAA is not enabled
+  Where Not found in the file
+  Why   AAA controls who can log in, what they can do and what is recorded. Without it,
+        logins cannot be managed centrally or traced to a person as easily.
+  Fix   ! Create a local user first, or you can lock yourself out.
+        username <name> privilege 15 algorithm-type sha256 secret <password>
+        aaa new-model
+        aaa authentication login default local
+
+[LOW] No time synchronisation (NTP)
+  Where Not found in the file
+  Why   If the clock is wrong, log times cannot be matched with other devices during an
+        investigation.
+  Fix   ntp server <ntp-server-ip>
+
+[LOW] No login banner
+  Where Not found in the file
+  Why   A banner tells people that access is restricted and monitored. This can help in
+        a legal case.
+  Fix   banner login #
+        Authorised access only. Activity on this device is logged.
+        #
+
+[LOW] Password encryption service is off
+  Where Line 5
+        > no service password-encryption
+  Why   Some passwords are then stored as plain text. This service only applies the weak
+        type 7, so it stops someone reading over your shoulder, not a real attacker.
+  Fix   service password-encryption
+
